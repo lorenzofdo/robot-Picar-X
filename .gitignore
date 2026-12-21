@@ -1,0 +1,67 @@
+# Imágenes de disco y copias de la microSD (pesan GB: van a un disco externo, no al repo)
+*.img
+*.img.xz
+*.iso
+*.zip
+
+# Secretos y configuración local
+.env
+.env.*
+*.pem
+id_rsa*
+id_ed25519*
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Datos generados por el robot (fotos de rondas, bases de datos locales)
+datos/
+capturas/
+*.sqlite
+*.db
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas de modelos
+/.claude
+/.codex
+/docs
+
+# IA local (H3): modelos y datasets fuera de Git (pueden contener fotos de plantas; nunca personas)
+/models/*
+!/models/README.md
+/dataset/
+/validacion_real/
+/models_out/
+*.tflite
+
+# Calibración local de los grises (depende de la luz y del suelo)
+calibracion_grises.json
+evidencias/
+
+# Zonas con alias reales del equipo (solo se versiona el ejemplo)
+config/zonas.json
+
+# Tokens (hashes) de la app de incidencias, incluidas copias
+app_usuarios*.json
+
+# Salidas de la sesión con el robot (se copian a sesiones/AAAA-MM-DD/ a mano si hacen falta; los README sí se versionan)
+/mediciones_*.csv
+/bench_stop_*.txt
+sesiones/*/datos*
+comparacion*.md
+
+# Registros locales de verificaciones en la Pi (check_camera_servo, etc.)
+/registros/
+
+# Música local para el robot (no se versiona)
+/musica/

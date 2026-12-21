@@ -1,0 +1,26 @@
+[Unit]
+Description=UAX Robot: MCU de la HAT en reset desde el arranque (latch BOOT)
+DefaultDependencies=no
+After=systemd-remount-fs.service
+Before=sysinit.target uax-supervisor.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/default/uax-robot
+ExecStart=/usr/local/lib/uax-robot/uax-mcu-hold.sh
+# Endurecimiento (corre como root, muy pronto en el arranque). Sin PrivateTmp a
+# propósito: con DefaultDependencies=no añadiría dependencias de montaje de
+# /tmp y podría crear ciclos de orden con sysinit.target; el script no usa /tmp.
+# Sin PrivateDevices (pinctrl necesita /dev/gpiomem* o /dev/mem).
+RuntimeDirectory=uax-robot
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/run/uax-robot
+
+[Install]
+WantedBy=sysinit.target

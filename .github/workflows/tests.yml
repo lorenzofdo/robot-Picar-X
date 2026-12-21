@@ -1,0 +1,30 @@
+name: Pruebas sin hardware
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        # 3.11 como el repositorio de clase; 3.13 como la Raspberry comunicada.
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Sintaxis Python
+        run: python -m compileall -q src app.py
+      - name: Sintaxis de los scripts
+        run: for f in scripts/*.sh; do sh -n "$f"; done
+      - name: Pruebas sin hardware (mismo lanzador aislado que en la Pi)
+        run: sh scripts/test.sh
+
+# Ninguna prueba de esta acción toca la Raspberry, la HAT ni los actuadores.

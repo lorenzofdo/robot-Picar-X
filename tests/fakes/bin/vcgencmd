@@ -1,0 +1,7 @@
+#!/bin/sh
+# vcgencmd FALSO (solo lo usan diagnostics.py y preparar_sesion.sh, no la misión).
+case "$1" in
+    get_throttled) echo "throttled=0x0" ;;
+    measure_temp) echo "temp=45.0'C" ;;
+    *) echo "vcgencmd: argumento no soportado por el falso: $*" >&2; exit 2 ;;
+esac

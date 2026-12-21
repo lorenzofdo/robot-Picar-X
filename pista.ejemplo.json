@@ -1,0 +1,11 @@
+{
+  "nombre": "Pista del reto (ejemplo: medid la vuestra y cambiad los números)",
+  "tramos": [
+    {"tipo": "recta", "cm": 80},
+    {"tipo": "curva", "radio_cm": 50, "grados": 90, "sentido": "izquierda"},
+    {"tipo": "recta", "cm": 90}
+  ],
+  "bahias": [
+    {"id": "BAHIA-1", "cm": 235}
+  ]
+}

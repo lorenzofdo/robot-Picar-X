@@ -1,0 +1,33 @@
+# PLANTILLA: NO se instala por defecto. Copiar a /etc/systemd/system/ y editar
+# User=, Group=, WorkingDirectory= y ExecStart= solo tras superar los ensayos
+# de banco B1-B3 (scripts/bench_stop_tests.sh).
+[Unit]
+Description=UAX Robot: proceso de control (misión) con watchdog
+After=uax-supervisor.service
+Wants=uax-supervisor.service
+# No puede convivir con el arranque automático del reto (uax-h4.service): habilite solo uno.
+Conflicts=uax-h4.service
+
+[Service]
+# El proceso Python debe enviar READY=1 y WATCHDOG=1 (sd_notify). Si deja de
+# latir 1 s, systemd lo mata con SIGKILL; Restart=no: nunca se relanza solo.
+Type=notify
+NotifyAccess=main
+WatchdogSec=1s
+WatchdogSignal=SIGKILL
+Restart=no
+KillMode=control-group
+User=admin
+Group=admin
+# /etc/default/uax-robot (0600 root; systemd lo lee como root) debe definir
+# UAX_PANEL_TOKEN (y UAX_PYTHON si se usa la IA local). No subir ese archivo a
+# Git. UAX_RUN_GROUP de ese fichero debe ser el grupo de Group=: ese grupo
+# escribe en /run/uax-robot/ctl (1770); la raíz /run/uax-robot es solo de root.
+NoNewPrivileges=yes
+EnvironmentFile=-/etc/default/uax-robot
+WorkingDirectory=/home/admin/robot-picar-x
+ExecStart=/bin/sh /home/admin/robot-picar-x/scripts/mission.sh --ultrasonido D2:D3 --modo esperar --duracion-s 8 --modelo-dir models --cableado-verificado --zona-despejada-confirmada --interruptor-hat-accesible --avance-fisico-supervisado
+# El prefijo + ejecuta esta línea como root aunque User= no lo sea: baja GPIO5 y
+# crea stop.latch si la salida fue anómala o si seguía armado (una salida limpia
+# con armed borrado no dispara). Para enclavar siempre, use --disparar.
+ExecStopPost=+/usr/local/lib/uax-robot/uax-supervisor.sh --disparar-si-anomalo CONTROL_EXIT

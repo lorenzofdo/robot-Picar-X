@@ -1,0 +1,25 @@
+# PLANTILLA H4: revisar usuario, rutas y el comando cuando exista la app.
+# No contiene tokens ni otros valores secretos.
+[Unit]
+Description=UAX Robot: panel local de incidencias
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=admin
+Group=admin
+EnvironmentFile=-/etc/default/uax-robot
+WorkingDirectory=/home/admin/robot-picar-x
+# Sustituir solo por el lanzador real de la app de incidencias antes de instalar.
+ExecStart=/usr/bin/python3 -m robotica.incident_app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/home/admin/robot-picar-x/datos /home/admin/robot-picar-x/capturas
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""rpicam-still FALSO: escribe un JPEG estructuralmente válido (ver camera_validation) en --output.
+
+Acepta exactamente las opciones que usa ``dataset_capture.capture_jpeg``; cualquier otra
+sale con código 2 para que una opción mal pasada se vea. Registra cada llamada en el JSONL
+de FAKE_ROBOT_HAT_LOG (``src`` = ``rpicam-still``).
+"""
+import json
+import os
+import struct
+import sys
+import time
+
+KNOWN = {"--nopreview": 0, "--timeout": 1, "--width": 1, "--height": 1, "--output": 1}
+
+
+def jpeg(width: int, height: int) -> bytes:
+    def segment(marker: int, payload: bytes) -> bytes:
+        return b"\xff" + bytes([marker]) + struct.pack(">H", len(payload) + 2) + payload
+
+    sof = struct.pack(">BHHB", 8, height, width, 1) + bytes([1, 0x11, 0])
+    sos = bytes([1, 1, 0, 0, 63, 0])
+    comment = b"imagen falsa de rpicam-still " * 80
+    return (b"\xff\xd8" + segment(0xE0, b"JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00")
+            + segment(0xFE, comment) + segment(0xC0, sof) + segment(0xDA, sos)
+            + bytes(range(1, 200)) * 4 + b"\xff\xd9")
+
+
+def main(argv: list) -> int:
+    options, index = {}, 0
+    while index < len(argv):
+        name = argv[index]
+        if name not in KNOWN:
+            print(f"rpicam-still falso: opción no soportada {name}", file=sys.stderr)
+            return 2
+        count = KNOWN[name]
+        options[name] = argv[index + 1] if count else True
+        index += 1 + count
+    if "--output" not in options:
+        print("rpicam-still falso: falta --output", file=sys.stderr)
+        return 2
+    width, height = int(options.get("--width", 640)), int(options.get("--height", 480))
+    log = os.environ.get("FAKE_ROBOT_HAT_LOG")
+    if log:
+        with open(log, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"t": time.monotonic(), "src": "rpicam-still", "ev": "call", "argv": argv,
+                                     "width": width, "height": height, "output": options["--output"]}) + "\n")
+    time.sleep(float(os.environ.get("FAKE_CAMERA_DELAY_S", "0.05")))
+    with open(options["--output"], "wb") as handle:
+        handle.write(jpeg(width, height))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

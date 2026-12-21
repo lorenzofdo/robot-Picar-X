@@ -1,0 +1,17 @@
+#!/bin/sh
+# pinctrl FALSO. "get 25" imprime el formato real de la Pi; el nivel sale del fichero
+# $FAKE_PINCTRL_LEVEL_FILE (contenido "hi" o "lo"; por defecto "hi" = botón USR sin pulsar).
+# "set ..." se registra: la misión NUNCA debe escribir en un GPIO.
+log=${FAKE_ROBOT_HAT_LOG:-}
+[ -n "$log" ] && printf '{"src":"pinctrl","ev":"call","argv":"%s"}\n' "$*" >> "$log"
+case "$1" in
+    get)
+        level=hi
+        if [ -n "${FAKE_PINCTRL_LEVEL_FILE:-}" ] && [ -r "$FAKE_PINCTRL_LEVEL_FILE" ]; then
+            level=$(cat "$FAKE_PINCTRL_LEVEL_FILE")
+        fi
+        printf '%s: ip pu | %s // GPIO%s = input\n' "$2" "$level" "$2"
+        ;;
+    set) exit 0 ;;
+    *) echo "pinctrl: argumento no soportado por el falso: $*" >&2; exit 2 ;;
+esac

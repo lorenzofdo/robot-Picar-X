@@ -1,0 +1,37 @@
+# PLANTILLA: NO se instala por defecto (scripts/install_services.sh --arranque-h4) ni se habilita sola.
+# Arranque sin terminal del reto H4: al encender lanza la misión en modo línea y la deja ESPERANDO
+# INICIO desde el panel (nada se mueve solo). Tras cada misión terminada con éxito vuelve a
+# «esperando»; una salida anómala NO se relanza y dispara el supervisor (ExecStopPost).
+# No puede convivir con uax-mision.service (Conflicts=): habilite solo uno de los dos.
+# Editar User=, Group=, WorkingDirectory= y la ruta de ExecStart= al instalar.
+[Unit]
+Description=UAX Robot: misión en modo línea esperando INICIO (arranque H4)
+After=uax-supervisor.service
+Wants=uax-supervisor.service
+Conflicts=uax-mision.service
+StartLimitIntervalSec=120
+StartLimitBurst=10
+
+[Service]
+# El proceso Python envía READY=1 y WATCHDOG=1 (sd_notify; arranque_h4.sh hace exec, el PID principal
+# es la misión). Sin latido durante 1 s, systemd lo mata con SIGKILL.
+Type=notify
+NotifyAccess=main
+WatchdogSec=1s
+WatchdogSignal=SIGKILL
+# Solo se relanza tras salida limpia (misión terminada): vuelve a esperar INICIO. Fallo, PARADA o
+# watchdog: no se relanza solo.
+Restart=on-success
+RestartSec=3
+KillMode=control-group
+User=admin
+Group=admin
+NoNewPrivileges=yes
+EnvironmentFile=-/etc/default/uax-robot
+WorkingDirectory=/home/admin/robot-picar-x
+ExecStart=/bin/sh /home/admin/robot-picar-x/scripts/arranque_h4.sh --confirmo
+# Como en uax-mision.service: root baja GPIO5 y enclava si la salida fue anómala o seguía armado.
+ExecStopPost=+/usr/local/lib/uax-robot/uax-supervisor.sh --disparar-si-anomalo CONTROL_EXIT
+
+[Install]
+WantedBy=multi-user.target

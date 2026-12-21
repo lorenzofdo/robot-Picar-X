@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-picar-x"
+version = "0.1.0"
+description = "Software del PiCar-X del proyecto de invernadero"
+# La Raspberry comunicó Python 3.13.5; el repositorio de clase usa >=3.11.
+requires-python = ">=3.11"
+# Solo biblioteca estándar. En la Pi se instaló `robot-hat 2.5.8` con el
+# instalador oficial de SunFounder desde la rama `2.5.x` y se observó firmware
+# `2.1.1`. La interfaz alta `Motors()` falló allí con `NameError: User`; las
+# pruebas limitadas usaron la API directa `Motor`/`PWM`/`Pin`. No se declara
+# como dependencia: se instala solo en la Pi por el procedimiento del fabricante
+# y su compatibilidad completa (incluidos cambios de versión) requiere nueva
+# comprobación antes de actualizarla.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+# IA local H3 (solo en la Pi; sin Internet en la demo). Versiones por fijar tras probarlas allí.
+ia = ["ai-edge-litert", "numpy", "Pillow"]

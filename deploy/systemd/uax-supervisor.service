@@ -1,0 +1,34 @@
+[Unit]
+Description=UAX Robot: supervisor de parada independiente (H3)
+After=uax-mcu-hold.service
+Wants=uax-mcu-hold.service
+# Sin dependencias de red a propósito.
+
+[Service]
+# Type=notify + NotifyAccess=all: el script envía WATCHDOG=1 con systemd-notify
+# (proceso hijo). Si el bucle se cuelga, systemd lo reinicia; el latch y GPIO5
+# se conservan (el script no libera GPIO5 al salir).
+Type=notify
+NotifyAccess=all
+WatchdogSec=3s
+User=root
+EnvironmentFile=-/etc/default/uax-robot
+ExecStart=/usr/local/lib/uax-robot/uax-supervisor.sh
+Restart=always
+RestartSec=0.5
+# Endurecimiento (corre como root). RuntimeDirectory garantiza que /run/uax-robot
+# (root:root 0755) exista y sea escribible con ProtectSystem=strict; Preserve
+# evita que systemd lo borre al reiniciar el supervisor (se conserva stop.latch).
+# NO se usa PrivateDevices (pinctrl necesita /dev/gpiomem* o /dev/mem) ni
+# RestrictAddressFamilies (systemctl kill necesita el bus de systemd).
+RuntimeDirectory=uax-robot
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/run/uax-robot
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+# Entrenamiento en el PORTÁTIL (no en la Pi). Python 3.13 en Windows (win_amd64).
+# Comprobado en PyPI: tensorflow 2.20.0 y 2.21.0 publican wheel cp313-win_amd64 (Keras 3 incluido).
+tensorflow>=2.20,<2.22
+numpy>=1.26
+Pillow>=10.0
+# Opcional, solo para tools/paste_augment.py --segmentador rembg (sin ellas funciona 'umbral'):
+# rembg (MIT) + onnxruntime (MIT) + opencv-python-headless (Apache-2.0). Los pesos U2-Net (Apache-2.0)
+# se descargan solos la primera vez (~176 MB a ~/.rembg/models/u2net). Comprobado con rembg 2.0.87,
+# onnxruntime 1.32.0 y opencv-python-headless 5.1.0.95 en Python 3.13 win_amd64.
+# rembg
+# onnxruntime
+# opencv-python-headless

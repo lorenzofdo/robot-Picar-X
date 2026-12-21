@@ -1,0 +1,5 @@
+id,archivo,etiqueta_humana,objeto,iluminacion,distancia_cm,autor_alias,opinion_api,clase
+1,ok_suelo-aula-a_20261210T101500_01.jpg,OK,ninguno,normal,30,alias1,,sin_residuo
+2,ok_suelo-aula-b_20261210T101600_01.jpg,OK,ninguno,penumbra,40,alias2,,sin_residuo
+3,inc_botella-1_20261210T102000_01.jpg,INCIDENCIA,botella de plastico,normal,20,alias1,INCIDENCIA,plastico
+4,inc_caja-1_20261210T102100_01.jpg,INCIDENCIA,caja de carton,contraluz,30,alias2,,carton_papel

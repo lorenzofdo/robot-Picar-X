@@ -1,0 +1,19 @@
+{
+  "mapa": {
+    "ancho_cm": 400,
+    "alto_cm": 300,
+    "origen": "salida del robot",
+    "x": "hacia delante al arrancar"
+  },
+  "zonas": [
+    {"id": "Z1", "nombre": "Zona A", "x_cm": [0, 200], "y_cm": [-150, 150], "responsables": ["R1"]},
+    {"id": "Z2", "nombre": "Zona B", "x_cm": [200, 400], "y_cm": [-150, 0], "responsables": ["R2"]},
+    {"id": "Z3", "nombre": "Zona C", "x_cm": [200, 400], "y_cm": [0, 150], "responsables": ["R3", "R2"]}
+  ],
+  "responsables": [
+    {"id": "R1", "alias": "Responsable A"},
+    {"id": "R2", "alias": "Responsable B"},
+    {"id": "R3", "alias": "Responsable C"}
+  ],
+  "por_defecto": ["R1"]
+}

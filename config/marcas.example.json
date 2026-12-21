@@ -1,0 +1,7 @@
+{
+  "marcas": [
+    {"id": "cinta-x-100", "eje": "x", "cm": 100.0},
+    {"id": "cruce-y-50", "eje": "y", "cm": 50.0}
+  ],
+  "nota": "Ejemplo sin calibración física; medir y confirmar en el robot antes de usar."
+}

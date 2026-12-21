@@ -1,0 +1,9 @@
+#!/bin/sh
+# systemctl FALSO: is-active responde "active"; el resto sale con 0. La misión no lo usa
+# (solo scripts/preparar_sesion.sh); se incluye por si una prueba futura lanza ese script.
+log=${FAKE_ROBOT_HAT_LOG:-}
+[ -n "$log" ] && printf '{"src":"systemctl","ev":"call","argv":"%s"}\n' "$*" >> "$log"
+case "$1" in
+    is-active) echo active ;;
+esac
+exit 0

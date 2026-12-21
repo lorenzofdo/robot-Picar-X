@@ -1,0 +1,7 @@
+[Unit]
+Description=Horario de propuesta de ronda UAX
+[Timer]
+OnCalendar=Mon..Fri *-*-* 10:00:00
+Persistent=true
+[Install]
+WantedBy=timers.target
