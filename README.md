@@ -1,5 +1,18 @@
 # Robot PiCar-X: inspección autónoma de residuos
 
+Este es mi **proyecto final de la asignatura de Robótica y Automatización**. El reto era convertir un PiCar-X de kit en un robot capaz de patrullar solo un recorrido, detectar residuos y avisar al personal de limpieza. Durante el curso lo llevé desde cero hasta la prueba final en pista, en diciembre de 2026.
+
+Lo que empezó como "hacer que el coche siga una línea" acabó siendo un sistema completo:
+
+- control en tiempo real;
+- visión con IA en el propio robot;
+- comunicación por red;
+- seguridad física.
+
+Ha sido el proyecto en el que más he aprendido. He tenido que pelearme con el hardware real: sensores que leen distinto en cada suelo, ecos falsos del ultrasonido, la batería, la dirección Ackermann sin marcha atrás fiable… Y he tenido que diseñar el software para que, pase lo que pase, el robot se pare de forma segura.
+
+## El robot
+
 Software completo de un robot **SunFounder PiCar-X** sobre **Raspberry Pi 5**. El robot:
 
 - sigue una línea en el suelo;
@@ -9,7 +22,7 @@ Software completo de un robot **SunFounder PiCar-X** sobre **Raspberry Pi 5**. E
 
 Está escrito en Python **solo con la biblioteca estándar** en el núcleo; la IA y el hardware son dependencias opcionales que se instalan en la Pi. Tiene más de 4000 pruebas automáticas que se ejecutan sin hardware.
 
-> Proyecto desarrollado por mí de principio a fin (arquitectura, código, pruebas y puesta en marcha en el robot real), con pequeñas aportaciones de código de compañeros de equipo.
+> **Autoría:** diseñé y desarrollé el proyecto prácticamente entero, de principio a fin: arquitectura, código, pruebas, entrenamiento del modelo y puesta en marcha en el robot real. Mis compañeros de equipo hicieron pequeñas aportaciones de código.
 
 ---
 
@@ -99,6 +112,13 @@ Después hay que abrir el panel web desde el móvil o el PC en la misma red y pu
 2. **La seguridad no depende del proceso de control.** La parada es enclavada y el rearme siempre manual. Un supervisor externo vigila latidos y puede resetear la HAT.
 3. **Sin Internet, el robot sigue funcionando.** La IA local decide; la externa solo añade un informe cuando hay red.
 4. **Trazabilidad.** Cada ejecución deja un sello (commit, árbol limpio, hashes de modelo y calibración) y telemetría en JSONL.
+
+## Lo que me llevo
+
+- **El robot real no es la simulación.** Calibrar contra varios suelos y medir antes de cambiar un umbral me ahorró más fallos que cualquier ajuste a ojo.
+- **Separar decidir de actuar.** Escribir las políticas como funciones puras me permitió tener miles de pruebas y cambiar el comportamiento la víspera de la prueba final sin miedo a romper nada.
+- **La seguridad primero.** Un robot que se mueve tiene que poder pararse siempre, aunque falle la red, el panel o el propio programa.
+- **IA útil y a la vez pequeña.** Un modelo de 2,7 MB en la Pi resuelve el caso sin Internet; la API externa queda como segunda opinión.
 
 ## Licencia
 
