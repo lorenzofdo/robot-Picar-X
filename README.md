@@ -122,4 +122,4 @@ Después hay que abrir el panel web desde el móvil o el PC en la misma red y pu
 
 ## Licencia
 
-Código publicado con fines de portafolio y aprendizaje. Los conjuntos de datos de terceros mencionados en `tools/` (TrashNet, RealWaste) conservan sus licencias originales.
+Código publicado bajo licencia MIT (ver [LICENSE](LICENSE)). La librería `robot-hat` de SunFounder no se incluye: se instala aparte con su instalador oficial. Los conjuntos de datos de terceros mencionados en `tools/` (TrashNet, RealWaste) conservan sus licencias originales.
